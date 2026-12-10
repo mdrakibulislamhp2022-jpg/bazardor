@@ -1,22 +1,13 @@
-import { getProducts } from "@/lib/api";
-import { formatPrice, toBn, unitLabel, changeInfo } from "@/lib/bangla";
+import Hero from "@/components/Hero";
 
-export default async function Home() {
-  const products = await getProducts();
-  const units = Array.from(new Set(products.map((p) => p.unit)));
-
+export default function Home() {
   return (
-    <main className="p-6">
-      <h1 className="text-2xl font-bold">মোট পণ্য: {toBn(products.length)}</h1>
-      <p className="mb-4">ইউনিট: {units.join(", ")}</p>
-      <ul className="space-y-2">
-        {products.slice(0, 5).map((p) => (
-          <li key={p.id}>
-            {p.image} {p.nameBn} | {unitLabel(p.unit)} | {formatPrice(p.today)} |{" "}
-            {changeInfo(p.change.pct).text}
-          </li>
-        ))}
-      </ul>
-    </main>
+    <>
+      <Hero />
+      <section id="সব-পণ্য" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-10">
+        <h2 className="text-2xl font-bold">সব পণ্য</h2>
+        <p className="text-gray-600">পণ্যের কার্ড পরের ধাপে আসছে।</p>
+      </section>
+    </>
   );
 }
