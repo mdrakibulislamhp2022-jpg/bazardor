@@ -4,7 +4,7 @@
 
 ## 🔗 Live Link
 
-- Live: (ডিপ্লয়ের পর এখানে লিংক বসান)
+- Live: https://bazardor-silk.vercel.app
 
 ## 🛠️ ব্যবহৃত প্রযুক্তি (Technologies)
 
