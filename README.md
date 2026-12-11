@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛒 বাজার দর (BazarDor)
 
-## Getting Started
+বাংলাদেশের নিত্যপ্রয়োজনীয় পণ্যের দৈনিক বাজারদর এক নজরে দেখার একটি ওয়েব অ্যাপ। চাল, ডাল, তেল, সবজি, মাছ-মাংসসহ বিভিন্ন পণ্যের আজকের দাম, দাম বাড়া-কমার হার এবং বিভাগ ও বাজারভিত্তিক দাম এখানে দেখা যায়।
 
-First, run the development server:
+## 🔗 Live Link
 
-```bash
+- Live: (ডিপ্লয়ের পর এখানে লিংক বসান)
+
+## 🛠️ ব্যবহৃত প্রযুক্তি (Technologies)
+
+- **Next.js** (App Router): UI ও রাউটিং
+- **TypeScript**
+- **Tailwind CSS** ও **DaisyUI**: স্টাইলিং ও রেসপন্সিভ ডিজাইন
+- **BetterAuth**: ইমেইল/পাসওয়ার্ড, Google ও GitHub লগইন
+- **MongoDB Atlas**: ইউজার ডেটা সংরক্ষণ
+- **react-hot-toast**: নোটিফিকেশন
+- **react-icons**: আইকন
+
+## ✨ মূল ফিচার (Features)
+
+1. **লাইভ প্রাইস টিকার**: নেভবারের নিচে অনবরত চলমান দামের স্ট্রিপ (ইমোজি, নাম, দাম, ▲/▼ পরিবর্তনের হার)
+2. **দাম বাড়া ও কমার সেকশন**: হোম পেজে আজকের সবচেয়ে বেশি দাম বাড়া ও কমা ৬টি করে পণ্য
+3. **সব পণ্যের রেসপন্সিভ গ্রিড**: মোবাইল, ট্যাবলেট ও ডেস্কটপে মানানসই কার্ড, বাংলা সংখ্যায় দাম
+4. **ক্যাটাগরি পেজ ও সর্ট**: ক্যাটাগরি অনুযায়ী পণ্য, দাম কম থেকে বেশি বা বেশি থেকে কম সাজানোর সুবিধা, স্কেলিটন লোডিং ও ৪০৪ পেজ
+5. **পণ্যের বিস্তারিত পেজ (সুরক্ষিত)**: সর্বনিম্ন, সর্বোচ্চ ও গড় দাম এবং বিভাগ ধরে বাজারভিত্তিক দাম, লগইন ছাড়া দেখা যায় না
+6. **অথেন্টিকেশন**: ইমেইল/পাসওয়ার্ড, Google ও GitHub দিয়ে সাইন ইন ও সাইন আপ
+7. **প্রোফাইল ও তথ্য আপডেট**: নিজের প্রোফাইল দেখা ও নাম আপডেট করা
+
+## 🚀 লোকালি চালানোর নিয়ম
+
+~~~bash
+git clone <repo-url>
+cd bazardor
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+~~~
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+প্রজেক্টের মূল ফোল্ডারে `.env.local` ফাইলে নিচের ভ্যারিয়েবলগুলো দিতে হবে:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+~~~
+MONGODB_URI=
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=http://localhost:3000
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+~~~
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📡 API
 
-## Learn More
+ডেটা আসে `https://openapi.programming-hero.com/api/bazardor` থেকে (প্রয়োজনে বিকল্প URL ব্যবহার করা হয়)।
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+⚠️ সকল দাম সম্ভাব্য; বাজার অবস্থার ওপর নির্ভর করে পরিবর্তিত হয়।
